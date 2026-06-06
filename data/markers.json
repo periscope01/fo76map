@@ -6,5 +6,29 @@
     "lng": 296,
     "type": "default",
     "id": "1780765568930"
+  },
+  {
+    "name": "Test Point",
+    "desc": "",
+    "lat": 2236,
+    "lng": 1684,
+    "type": "default",
+    "id": "1780768258551"
+  },
+  {
+    "name": "Test Point Too",
+    "desc": "",
+    "lat": 1728,
+    "lng": 2756,
+    "type": "default",
+    "id": "1780768272487"
+  },
+  {
+    "name": "Test Point Three",
+    "desc": "",
+    "lat": 2916,
+    "lng": 3128,
+    "type": "default",
+    "id": "1780768281357"
   }
 ]

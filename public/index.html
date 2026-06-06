@@ -13,11 +13,16 @@
 <body>
     <div id="app-container">
         <header>
-            <h1>Fallout 76 Map Explorer</h1>
-            <p>Click anywhere on the map to add a marker.</p>
+            <div class="header-left">
+                <h1>Fallout 76 Map Explorer</h1>
+                <p>Click anywhere on the map to add a marker.</p>
+            </div>
+            <div id="coords-display" class="coords-box">X: 0 | Y: 0</div>
         </header>
         <main>
             <div id="map"></div>
+            <div id="crosshair-h" class="crosshair-line horizontal"></div>
+            <div id="crosshair-v" class="crosshair-line vertical"></div>
         </main>
     </div>
 

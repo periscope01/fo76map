@@ -12,20 +12,87 @@ document.addEventListener('DOMContentLoaded', () => {
     }).addTo(map);
 
     // Dimensions of the map image. 
-    // We'll assume a 1024x1024 placeholder image for now.
-    // The user will need to adjust this when they drop in their real map image.
-    const w = 1024;
-    const h = 1024;
+    // We'll use the fo76-composite-map-4k.png image.
+    const w = 4356;
+    const h = 4356;
 
     // Define the map bounds
     const bounds = [[0, 0], [h, w]];
 
     // Add the image overlay
-    // Use the fallout76_map.jpg which we will generate as a placeholder
-    const image = L.imageOverlay('fallout76_map.jpg', bounds).addTo(map);
+    // Use the newly provided 4k map image
+    const image = L.imageOverlay('fo76-composite-map-4k.png', bounds).addTo(map);
 
     // Fit the map to the image bounds
     map.fitBounds(bounds);
+
+    // Coordinate tracking & Crosshairs
+    const coordsDisplay = document.getElementById('coords-display');
+    const crosshairH = document.getElementById('crosshair-h');
+    const crosshairV = document.getElementById('crosshair-v');
+    
+    let currentMouseX = 0;
+    let currentMouseY = 0;
+    let isOptionKeyDown = false;
+
+    // Track mouse movement globally for crosshairs
+    document.addEventListener('mousemove', (e) => {
+        currentMouseX = e.clientX;
+        currentMouseY = e.clientY;
+        if (isOptionKeyDown) {
+            updateCrosshairs();
+            showCrosshairs();
+        } else {
+            hideCrosshairs();
+        }
+    });
+
+    // Keydown tracking for Option/Alt key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Alt') {
+            isOptionKeyDown = true;
+            updateCrosshairs();
+            showCrosshairs();
+        }
+    });
+
+    // Keyup tracking for Option/Alt key
+    document.addEventListener('keyup', (e) => {
+        if (e.key === 'Alt') {
+            isOptionKeyDown = false;
+            hideCrosshairs();
+        }
+    });
+
+    function updateCrosshairs() {
+        if (crosshairH && crosshairV) {
+            crosshairH.style.top = currentMouseY + 'px';
+            crosshairV.style.left = currentMouseX + 'px';
+        }
+    }
+
+    function showCrosshairs() {
+        if (crosshairH && crosshairV) {
+            crosshairH.classList.add('visible');
+            crosshairV.classList.add('visible');
+        }
+    }
+
+    function hideCrosshairs() {
+        if (crosshairH && crosshairV) {
+            crosshairH.classList.remove('visible');
+            crosshairV.classList.remove('visible');
+        }
+    }
+
+    // Map specific tracking for X/Y coordinates
+    map.on('mousemove', (e) => {
+        if (coordsDisplay) {
+            const x = Math.round(e.latlng.lng);
+            const y = Math.round(e.latlng.lat);
+            coordsDisplay.innerText = `X: ${x} | Y: ${y}`;
+        }
+    });
 
     // State for markers
     let markersList = [];

@@ -127,3 +127,54 @@ main {
 .custom-form button:hover {
     background: var(--accent-hover);
 }
+
+/* Coordinate Display Styling */
+.coords-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--accent-color);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    min-width: 100px;
+    text-align: center;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+}
+
+/* Custom Crosshair Cursor for Map */
+.leaflet-container,
+.leaflet-container .leaflet-interactive,
+.leaflet-container.leaflet-grab,
+.leaflet-container.leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive {
+    cursor: crosshair !important;
+}
+
+/* Global Crosshair Lines (Option Key) */
+.crosshair-line {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2000;
+    display: none;
+    opacity: 0.7;
+}
+
+.crosshair-line.visible {
+    display: block;
+}
+
+.crosshair-line.horizontal {
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1px dashed white;
+}
+
+.crosshair-line.vertical {
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1px dashed white;
+}
