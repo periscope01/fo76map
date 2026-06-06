@@ -1,0 +1,129 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #fce100; /* Fallout yellow */
+    --accent-hover: #ffd500;
+    --panel-bg: rgba(30, 30, 30, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    border-bottom: 2px solid var(--accent-color);
+    z-index: 1000;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+header p {
+    font-weight: 300;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+main {
+    flex-grow: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+/* Custom Popup Styling */
+.leaflet-popup-content-wrapper {
+    background: var(--panel-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+.leaflet-popup-tip {
+    background: var(--panel-bg) !important;
+    border: 1px solid var(--accent-color);
+}
+.leaflet-popup-content h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+.leaflet-popup-content p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+.leaflet-container a.leaflet-popup-close-button {
+    color: var(--accent-color) !important;
+}
+
+/* Custom UI inputs */
+.custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+.custom-form input {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #555;
+    color: #fff;
+    padding: 8px;
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+}
+.custom-form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+.custom-form button {
+    background: var(--accent-color);
+    color: #000;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+.custom-form button:hover {
+    background: var(--accent-hover);
+}
