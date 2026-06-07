@@ -12,16 +12,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }).addTo(map);
 
     // Dimensions of the map image. 
-    // We'll use the fo76-composite-map-4k.png image.
-    const w = 4356;
-    const h = 4356;
+    // We'll use the fo76.png image.
+    const w = 3277;
+    const h = 3277;
 
     // Define the map bounds
     const bounds = [[0, 0], [h, w]];
 
     // Add the image overlay
-    // Use the newly provided 4k map image
-    const image = L.imageOverlay('fo76-composite-map-4k.png', bounds).addTo(map);
+    // Use the newly provided map image
+    const image = L.imageOverlay('fo76.png', bounds).addTo(map);
 
     // Fit the map to the image bounds
     map.fitBounds(bounds);
@@ -47,12 +47,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Keydown tracking for Option/Alt key
+    // Keydown tracking for Option/Alt key and Map Zooming
     document.addEventListener('keydown', (e) => {
+        // Do not intercept keys if typing in an input field
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            return;
+        }
+
         if (e.key === 'Alt') {
             isOptionKeyDown = true;
             updateCrosshairs();
             showCrosshairs();
+        }
+
+        // Map Zooming
+        if (e.key === '+' || e.key === '=') {
+            map.zoomIn();
+        } else if (e.key === '-' || e.key === '_') {
+            map.zoomOut();
         }
     });
 
@@ -203,5 +215,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         marker.bindPopup(popupText);
+
+        marker.on('click', (e) => {
+            if (e.originalEvent.shiftKey) {
+                // Delete the marker
+                if (confirm(`Are you sure you want to delete "${markerData.name}"?`)) {
+                    fetch(`/api/markers/${markerData.id}`, {
+                        method: 'DELETE'
+                    })
+                    .then(res => {
+                        if (res.ok) {
+                            map.removeLayer(marker);
+                            markersList = markersList.filter(m => m.id !== markerData.id);
+                        } else {
+                            alert('Failed to delete marker from server.');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error deleting marker:', err);
+                        alert('Error deleting marker.');
+                    });
+                }
+            }
+        });
     }
 });

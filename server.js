@@ -61,6 +61,34 @@ app.post('/api/markers', (req, res) => {
     });
 });
 
+// Delete a marker
+app.delete('/api/markers/:id', (req, res) => {
+    const markerId = req.params.id;
+    
+    fs.readFile(dataFile, 'utf8', (err, data) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ error: 'Failed to read markers' });
+        }
+        
+        let markers = JSON.parse(data);
+        const initialLength = markers.length;
+        markers = markers.filter(m => m.id !== markerId);
+        
+        if (markers.length === initialLength) {
+            return res.status(404).json({ error: 'Marker not found' });
+        }
+        
+        fs.writeFile(dataFile, JSON.stringify(markers, null, 2), (err) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).json({ error: 'Failed to save markers after deletion' });
+            }
+            res.json({ message: 'Marker deleted successfully' });
+        });
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });

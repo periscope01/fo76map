@@ -1,34 +1,66 @@
 [
   {
-    "name": "First Location",
-    "desc": "Here it is!",
-    "lat": 570,
-    "lng": 296,
+    "name": "Fishy Bidness",
+    "desc": "Main Camp",
+    "lat": 1439,
+    "lng": 1012,
     "type": "default",
-    "id": "1780765568930"
+    "id": "1780794849108"
   },
   {
-    "name": "Test Point",
-    "desc": "",
-    "lat": 2236,
-    "lng": 1684,
+    "name": "Concrete Jungle",
+    "desc": "Secondary Camp",
+    "lat": 1517,
+    "lng": 781.5,
     "type": "default",
-    "id": "1780768258551"
+    "id": "1780794913807"
   },
   {
-    "name": "Test Point Too",
-    "desc": "",
-    "lat": 1728,
-    "lng": 2756,
+    "name": "Acid House",
+    "desc": "Main Camp",
+    "lat": 1968,
+    "lng": 1393.5,
     "type": "default",
-    "id": "1780768272487"
+    "id": "1780794949540"
   },
   {
-    "name": "Test Point Three",
-    "desc": "",
-    "lat": 2916,
-    "lng": 3128,
+    "name": "Burning Nether Parts",
+    "desc": "Main Camp",
+    "lat": 2563,
+    "lng": 308,
     "type": "default",
-    "id": "1780768281357"
+    "id": "1780795027924"
+  },
+  {
+    "name": "Crystal Palace",
+    "desc": "Secondary Camp",
+    "lat": 2321,
+    "lng": 871.5,
+    "type": "default",
+    "id": "1780795080706"
+  },
+  {
+    "name": "S Mart Ash",
+    "desc": "Main Camp",
+    "lat": 1230,
+    "lng": 929.75,
+    "type": "default",
+    "id": "1780795131259"
+  },
+  {
+    "name": "The Luv Boat",
+    "desc": "Main Camp",
+    "lat": 295,
+    "lng": 2017,
+    "type": "default",
+    "id": "1780795159992"
+  },
+  {
+    "name": "Dammit Janet",
+    "desc": "Secondary Camp",
+    "lat": 2079.5,
+    "lng": 2622.75,
+    "type": "default",
+    "id": "1780795236675"
   }
 ]

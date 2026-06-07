@@ -28,7 +28,8 @@ Then, open your web browser and navigate to **[http://localhost:3000](http://loc
 *Update this section each time you commit new features to the branch.*
 
 <!-- RECENT_CHANGES_START -->
-- **Updated Base Map:** Replaced placeholder with the 4k composite map (`fo76-composite-map-4k.png`) and updated Leaflet coordinate bounds.
-- **Coordinate Tracking:** Added a dynamic X/Y coordinate display box to the header that tracks mouse movements across the map.
-- **Precision Cursor:** Overrode the default grabbing hand with a custom CSS precision crosshair, and added full-screen dashed white crosshair lines that appear when holding the Option (Alt) key.
+*Published to `develop` branch on 2026-06-06 19:33 (Local Time)*
+- **Updated Base Map:** Switched the underlying map image to `fo76.png` and properly calibrated the coordinate bounds (3277x3277).
+- **Marker Deletion:** Implemented the ability to delete existing map markers directly by holding the **Shift** key and clicking on them.
+- **Keyboard Zooming:** Added convenient **`+`** and **`-`** keyboard shortcuts for zooming in and out of the map without clicking.
 <!-- RECENT_CHANGES_END -->
